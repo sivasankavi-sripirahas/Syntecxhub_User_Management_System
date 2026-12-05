@@ -1,19 +1,31 @@
-
 # User Management System REST API
 
-A RESTful API built using Node.js, Express.js, and MongoDB to manage user accounts with secure authentication.
+A RESTful API built using Node.js, Express.js, and MongoDB to manage user accounts with secure authentication and role-based access control.
+
+## Project Repositories
+
+### Backend Repository
+https://github.com/sivasankavi-sripirahas/Syntecxhub_User_Management_System
+
+### Frontend Repository
+https://github.com/sivasankavi-sripirahas/Syntecxhub_User_Management_Frontend
 
 ## Features
 
 - User Registration
 - User Login
-- Password Hashing using bcrypt
+- Password Hashing using bcryptjs
+- Basic Authentication
 - JWT Authentication
+- Role-Based Authorization (Admin and User)
 - Get All Users
 - Get Single User
-- Update User
-- Delete User
+- Create New Users (Admin only)
+- Update User Details
+- Delete Users (Admin only)
 - Protected API Routes
+- Duplicate Email Validation
+- MongoDB Database Integration
 
 ## Technologies Used
 
@@ -25,6 +37,7 @@ A RESTful API built using Node.js, Express.js, and MongoDB to manage user accoun
 - bcryptjs
 - JSON Web Token (JWT)
 - Postman
+- React.js (Frontend)
 
 ## API Endpoints
 
@@ -33,9 +46,20 @@ A RESTful API built using Node.js, Express.js, and MongoDB to manage user accoun
 | POST | /api/users/register | Register a new user |
 | POST | /api/users/login | Login user |
 | GET | /api/users | Get all users |
+| GET | /api/users/stats | Get user statistics |
+| POST | /api/users | Create a new user (Admin only) |
 | GET | /api/users/:id | Get a single user |
-| PUT | /api/users/:id | Update user |
-| DELETE | /api/users/:id | Delete user |
+| PUT | /api/users/:id | Update user details |
+| DELETE | /api/users/:id | Delete a user (Admin only) |
+
+## Authentication
+
+The API supports two authentication methods:
+
+- **Basic Authentication:** Uses registered email and password.
+- **JWT Authentication:** Uses a Bearer token generated after successful login.
+
+Role-based authorization restricts administrative operations to Admin users.
 
 ## Installation
 
@@ -65,7 +89,16 @@ A RESTful API built using Node.js, Express.js, and MongoDB to manage user accoun
 
 ## Testing
 
-All API endpoints were tested using Postman.
+API endpoints and authentication were tested using Postman.
+
+Tested operations include:
+
+- User Registration and Login
+- Basic Authentication
+- JWT Authentication
+- Create, Read, Update, and Delete operations
+- Admin and Normal User authorization
+- Duplicate Email Validation
 
 ## Internship Project
 
